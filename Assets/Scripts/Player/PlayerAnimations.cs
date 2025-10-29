@@ -13,7 +13,7 @@ public class PlayerAnimations : MonoBehaviour
 
     private void Update()
     {
-        navMeshAgent.SetFloat("speed", navMeshAgent.velocity.magnitude);
+        animator.SetFloat("speed", navMeshAgent.velocity.magnitude);
     }
 
     public void Death()

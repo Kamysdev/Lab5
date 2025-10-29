@@ -14,6 +14,7 @@ public class PlayerDetect : MonoBehaviour
     private bool isChasing = false;
     private bool detected = false;
     private float distanceToPlayer;
+    private float attackRadius = 0;
 
     public Vector3 LastPlayerPosition { get { return lastPlayerPosition; } }
 
@@ -23,12 +24,15 @@ public class PlayerDetect : MonoBehaviour
 
     public float DistanceToPlayer { get { return distanceToPlayer; } }
 
+    public float AttackRadius { get { return attackRadius; } set { attackRadius = value; } }
+
+
     private void Update()
     {
         StartCoroutine(ChasePlayer());
     }
 
-    public GameObject ProximityCheck()
+    public GameObject ProximityCheck(float radius)
     {
         Collider[] colliders = Physics.OverlapSphere(transform.position, radius, playerLayer);
 
@@ -50,7 +54,7 @@ public class PlayerDetect : MonoBehaviour
 
             if (detected == true)
             {
-                if (Vector3.Distance(transform.position, lastPlayerPosition) < 1f)
+                if (Vector3.Distance(transform.position, lastPlayerPosition) <= attackRadius)
                 {
                     detected = false;
                 }
@@ -58,7 +62,7 @@ public class PlayerDetect : MonoBehaviour
 
             if (colliders.Length > 0)
             {
-                DistanceToPlayer = Vector3.Distance(transform.position, colliders[0].transform.position);
+                distanceToPlayer = Vector3.Distance(transform.position, colliders[0].transform.position);
                 Vector3 direction = colliders[0].transform.position - transform.position;
 
                 if (Physics.Raycast(transform.position, direction, DistanceToPlayer, obstacleLayer) == false)

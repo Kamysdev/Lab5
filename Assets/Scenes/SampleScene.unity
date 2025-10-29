@@ -2029,13 +2029,13 @@ PrefabInstance:
       addedObject: {fileID: 533087749}
     - targetCorrespondingSourceObject: {fileID: 6753617674297473082, guid: 24a0663f813d4beb91fc0c6b1e8fef36, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 533087750}
-    - targetCorrespondingSourceObject: {fileID: 6753617674297473082, guid: 24a0663f813d4beb91fc0c6b1e8fef36, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 533087752}
     - targetCorrespondingSourceObject: {fileID: 6753617674297473082, guid: 24a0663f813d4beb91fc0c6b1e8fef36, type: 3}
       insertIndex: -1
       addedObject: {fileID: 533087753}
+    - targetCorrespondingSourceObject: {fileID: 6753617674297473082, guid: 24a0663f813d4beb91fc0c6b1e8fef36, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 533087755}
   m_SourcePrefab: {fileID: 100100000, guid: 24a0663f813d4beb91fc0c6b1e8fef36, type: 3}
 --- !u!4 &533087747 stripped
 Transform:
@@ -2069,20 +2069,6 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &533087750
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 533087748}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 18f14cb54a335bd43bd23dd61e400194, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EmenyMovement
-  playerDetector: {fileID: 533087752}
-  route: {fileID: 1032464185}
 --- !u!114 &533087752
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2095,7 +2081,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dfd464753589b941918b0681d0dba98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDetect
-  detectionDistance: 10
+  detectionDistance: 5
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -2114,6 +2100,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c0336d000444744998612dce3e8d404, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimations
+--- !u!114 &533087755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 533087748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b83c2202be149eea3e4a753a477d14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyScript
+  attackRadius: 1
+  route: {fileID: 1032464185}
+  enemyAnimations: {fileID: 533087753}
+  playerDetect: {fileID: 533087752}
+  updatePerSecond: 60
+  rotationSpeed: 240
 --- !u!114 &622651628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3960,10 +3964,16 @@ PrefabInstance:
       addedObject: {fileID: 1030105266}
     - targetCorrespondingSourceObject: {fileID: 7153141402127884706, guid: a4ec793513574cd49719c4055b630e2b, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 1030105267}
+    - targetCorrespondingSourceObject: {fileID: 7153141402127884706, guid: a4ec793513574cd49719c4055b630e2b, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 1030105263}
     - targetCorrespondingSourceObject: {fileID: 7153141402127884706, guid: a4ec793513574cd49719c4055b630e2b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1030105267}
+      addedObject: {fileID: 1030105270}
+    - targetCorrespondingSourceObject: {fileID: 7153141402127884706, guid: a4ec793513574cd49719c4055b630e2b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1030105269}
   m_SourcePrefab: {fileID: 100100000, guid: a4ec793513574cd49719c4055b630e2b, type: 3}
 --- !u!1 &1030105261 stripped
 GameObject:
@@ -4008,12 +4018,6 @@ MonoBehaviour:
   ground:
     serializedVersion: 2
     m_Bits: 8
-  animator: {fileID: 1030105264}
---- !u!95 &1030105264 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 8035681660144644490, guid: a4ec793513574cd49719c4055b630e2b, type: 3}
-  m_PrefabInstance: {fileID: 1030105260}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1030105266
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4065,6 +4069,57 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0.36, z: 0}
+--- !u!114 &1030105269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1030105261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a3ee9c5f9669b342adb65cdca9917a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HPScript
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1030105263}
+        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
+        m_MethodName: OnDeath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1030105270}
+        m_TargetAssemblyTypeName: PlayerAnimations, Assembly-CSharp
+        m_MethodName: Death
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1030105270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1030105261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bf32dfc9d6a6f346814c9b63bd8a539, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimations
 --- !u!1 &1032464184
 GameObject:
   m_ObjectHideFlags: 0

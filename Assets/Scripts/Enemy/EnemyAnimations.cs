@@ -17,4 +17,14 @@ public class EnemyAnimations : MonoBehaviour
     {
         animator.SetFloat("speed", navMeshAgent.velocity.magnitude);
     }
+
+    public void Attack()
+    {
+        animator.SetTrigger("attack");
+    }
+
+    public void EndAttack()
+    {
+        animator.ResetTrigger("attack");
+    }
 }
